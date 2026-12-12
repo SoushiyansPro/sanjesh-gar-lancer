@@ -24,12 +24,12 @@ git clone https://github.com/SoushiyansPro/sanjesh-gar-lancer
 فایل اصلی `index.html` را در ویرایشگر باز کنید و بخش تنظیمات اسکریپت را متناسب با نیاز خود تغییر دهید:
 
 ```javascript
-// ==========================================
-// LOCAL AI CONFIGURATION
-// ==========================================
-const POLLINATIONS_BASE_URL = "https://gen.pollinations.ai/v1/chat/completions";
-const POLLINATIONS_API_KEY  = "کلید_شخصی_شما_اینجا"; // در صورت نیاز
-const POLLINATIONS_MODEL    = "openai";             // یا مدل دلخواه شما
+  const BASE_URL = 
+   getEnv("BASE_URL", "https://gen.pollinations.ai/v1/chat/completions");
+  const API_KEY = 
+   getEnv("API_KEY", "sk_My6egWKDdjPhcESaQMFAKYkL12wegGz8");
+  const AI_MODEL = 
+   getEnv("AI_MODEL", "community/YoannDev90/vercel-nemotron-3.5-lightning:free");
 ```
 
 ---
