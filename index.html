@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>نقشه راهنما و افق‌سنجی مهندسی کد | لنسر شریف</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+	<style>
+		:root {
+			--bg-root: #0c0e12;
+			--bg-surface: #14171f;
+			--bg-panel: #1a1e28;
+			--bg-elevated: #222735;
+			--border-subtle: #293042;
+			--border-strong: #3b445c;
+			--text-primary: #e6edf3;
+			--text-secondary: #8b98b5;
+			--text-muted: #5d6982;
+			--accent: #e5933a;
+			--accent-hover: #f2a652;
+			--accent-surface: rgba(229, 147, 58, 0.1);
+			--terminal-green: #3fb950;
+			--terminal-bg: #0d1117;
+			--danger: #f85149;
+			--radius-sm: 6px;
+			--radius-md: 10px;
+			--radius-lg: 14px;
+			--font-sans: 'Vazirmatn', -apple-system, BlinkMacSystemFont, sans-serif;
+			--font-mono: 'JetBrains Mono', monospace;
+			--transition: 160ms cubic-bezier(0.16, 1, 0.3, 1);
+		}
+
+		* {
+			box-sizing: border-box;
+			margin: 0;
+			padding: 0;
+		}
+
+		body {
+			background-color: var(--bg-root);
+			color: var(--text-primary);
+			font-family: var(--font-sans);
+			font-size: 14px;
+			line-height: 1.6;
+			min-height: 100vh;
+			display: flex;
+			flex-direction: column;
+		}
+
+		.container {
+			width: 100%;
+			max-width: 1100px;
+			margin: 0 auto;
+			padding: 24px 20px;
+			flex: 1;
+		}
+
+		header.site-header {
+			border-bottom: 1px solid var(--border-subtle);
+			padding: 28px 0 20px;
+			margin-bottom: 24px;
+		}
+
+		.brand-badge {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			padding: 4px 10px;
+			background: var(--bg-panel);
+			border: 1px solid var(--border-subtle);
+			border-radius: var(--radius-sm);
+			color: var(--accent);
+			font-size: 11.5px;
+			font-family: var(--font-mono);
+			text-transform: uppercase;
+			letter-spacing: 0.5px;
+			margin-bottom: 10px;
+		}
+
+		.brand-badge svg {
+			width: 14px;
+			height: 14px;
+		}
+
+		h1.main-title {
+			font-size: 24px;
+			font-weight: 700;
+			letter-spacing: -0.02em;
+			color: var(--text-primary);
+			margin-bottom: 6px;
+		}
+
+		.sub-title {
+			font-size: 13.5px;
+			color: var(--text-secondary);
+			display: flex;
+			align-items: center;
+			gap: 8px;
+		}
+
+		.sub-title .dot {
+			width: 6px;
+			height: 6px;
+			border-radius: 50%;
+			background-color: var(--accent);
+			display: inline-block;
+		}
+
+		/* Tab Controls */
+		.tabs-nav {
+			display: flex;
+			gap: 6px;
+			background: var(--bg-surface);
+			padding: 6px;
+			border-radius: var(--radius-md);
+			border: 1px solid var(--border-subtle);
+			margin-bottom: 24px;
+			overflow-x: auto;
+		}
+
+		.tab-button {
+			flex: 1;
+			min-width: 200px;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			gap: 8px;
+			padding: 10px 16px;
+			background: transparent;
+			border: 1px solid transparent;
+			border-radius: var(--radius-sm);
+			color: var(--text-secondary);
+			font-family: var(--font-sans);
+			font-size: 13px;
+			font-weight: 500;
+			cursor: pointer;
+			transition: var(--transition);
+		}
+
+		.tab-button svg {
+			width: 16px;
+			height: 16px;
+			color: currentColor;
+		}
+
+		.tab-button:hover {
+			color: var(--text-primary);
+			background: var(--bg-panel);
+		}
+
+		.tab-button.active {
+			background: var(--bg-panel);
+			color: var(--text-primary);
+			border-color: var(--border-strong);
+			box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+		}
+
+		/* Main Layout Grid */
+		.workspace-grid {
+			display: grid;
+			grid-template-columns: 1.15fr 0.85fr;
+			gap: 24px;
+			align-items: start;
+		}
+
+		@media (max-width: 900px) {
+			.workspace-grid {
+				grid-template-columns: 1fr;
+			}
+		}
+
+		.form-card {
+			background: var(--bg-surface);
+			border: 1px solid var(--border-subtle);
+			border-radius: var(--radius-lg);
+			padding: 24px;
+		}
+
+		.form-card-header {
+			margin-bottom: 20px;
+			padding-bottom: 14px;
+			border-bottom: 1px solid var(--border-subtle);
+		}
+
+		.form-card-header h2 {
+			font-size: 16px;
+			font-weight: 600;
+			display: flex;
+			align-items: center;
+			gap: 8px;
+		}
+
+		.form-card-header p {
+			font-size: 12.5px;
+			color: var(--text-secondary);
+			margin-top: 4px;
+		}
+
+		.form-group {
+			margin-bottom: 18px;
+		}
+
+		.form-row {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 14px;
+		}
+
+		@media (max-width: 600px) {
+			.form-row {
+				grid-template-columns: 1fr;
+			}
+		}
+
+		label.field-label {
+			display: block;
+			font-size: 12.5px;
+			font-weight: 500;
+			color: var(--text-primary);
+			margin-bottom: 6px;
+		}
+
+		.field-hint {
+			font-size: 11px;
+			color: var(--text-muted);
+			font-weight: 400;
+		}
+
+		input[type="text"],
+		input[type="number"],
+		select,
+		textarea {
+			width: 100%;
+			background: var(--bg-panel);
+			border: 1px solid var(--border-subtle);
+			border-radius: var(--radius-sm);
+			padding: 9px 12px;
+			color: var(--text-primary);
+			font-family: var(--font-sans);
+			font-size: 13px;
+			transition: var(--transition);
+		}
+
+		input[type="text"]:focus,
+		input[type="number"]:focus,
+		select:focus,
+		textarea:focus {
+			outline: none;
+			border-color: var(--accent);
+			background: var(--bg-elevated);
+		}
+
+		textarea {
+			resize: vertical;
+			min-height: 72px;
+		}
+
+		/* Checkbox Grid */
+		.checkbox-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+			gap: 8px;
+			margin-top: 6px;
+		}
+
+		.checkbox-label {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			background: var(--bg-panel);
+			border: 1px solid var(--border-subtle);
+			border-radius: var(--radius-sm);
+			padding: 7px 10px;
+			font-size: 12px;
+			cursor: pointer;
+			user-select: none;
+			transition: var(--transition);
+		}
+
+		.checkbox-label:hover {
+			border-color: var(--border-strong);
+		}
+
+		.checkbox-label input[type="checkbox"] {
+			accent-color: var(--accent);
+			width: 14px;
+			height: 14px;
+			cursor: pointer;
+		}
+
+		/* Submit Button */
+		.btn-submit {
+			width: 100%;
+			padding: 12px 18px;
+			background: var(--accent);
+			color: #0c0e12;
+			border: none;
+			border-radius: var(--radius-sm);
+			font-family: var(--font-sans);
+			font-size: 14px;
+			font-weight: 600;
+			cursor: pointer;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			gap: 8px;
+			transition: var(--transition);
+			margin-top: 10px;
+		}
+
+		.btn-submit:hover {
+			background: var(--accent-hover);
+		}
+
+		.btn-submit:disabled {
+			opacity: 0.5;
+			cursor: not-allowed;
+		}
+
+		/* Output Panel */
+		.output-panel {
+			background: var(--terminal-bg);
+			border: 1px solid var(--border-subtle);
+			border-radius: var(--radius-lg);
+			display: flex;
+			flex-direction: column;
+			min-height: 480px;
+			position: sticky;
+			top: 24px;
+		}
+
+		.output-header {
+			padding: 12px 16px;
+			border-bottom: 1px solid var(--border-subtle);
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			background: var(--bg-surface);
+			border-top-left-radius: var(--radius-lg);
+			border-top-right-radius: var(--radius-lg);
+		}
+
+		.output-header-title {
+			font-size: 12.5px;
+			font-family: var(--font-mono);
+			color: var(--text-secondary);
+			display: flex;
+			align-items: center;
+			gap: 8px;
+		}
+
+		.status-dot {
+			width: 8px;
+			height: 8px;
+			border-radius: 50%;
+			background: var(--border-strong);
+		}
+
+		.status-dot.running {
+			background: var(--accent);
+			animation: pulse 1.2s infinite;
+		}
+
+		.status-dot.ready {
+			background: var(--terminal-green);
+		}
+
+		@keyframes pulse {
+			0% { opacity: 0.4; }
+			50% { opacity: 1; }
+			100% { opacity: 0.4; }
+		}
+
+		.output-body {
+			padding: 18px;
+			flex: 1;
+			font-family: var(--font-sans);
+			font-size: 13.5px;
+			color: var(--text-primary);
+			line-height: 1.7;
+			overflow-y: auto;
+			white-space: pre-wrap;
+			word-break: break-word;
+		}
+
+		.output-body.empty-state {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			color: var(--text-muted);
+			font-size: 13px;
+			text-align: center;
+			padding: 40px 20px;
+		}
+
+		.output-body.empty-state svg {
+			width: 32px;
+			height: 32px;
+			margin-bottom: 12px;
+			color: var(--text-muted);
+		}
+
+		/* Footer */
+		footer.site-footer {
+			border-top: 1px solid var(--border-subtle);
+			padding: 24px 0;
+			margin-top: 48px;
+			background: var(--bg-surface);
+		}
+
+		.footer-content {
+			max-width: 1100px;
+			margin: 0 auto;
+			padding: 0 20px;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			flex-wrap: gap;
+			font-size: 12.5px;
+			color: var(--text-secondary);
+		}
+
+		.signature {
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+			color: var(--text-primary);
+		}
+
+		.signature svg {
+			width: 15px;
+			height: 15px;
+		}
+
+		.signature svg.heart {
+			color: var(--danger);
+		}
+
+		.signature svg.terminal {
+			color: var(--terminal-green);
+		}
+	</style>
+</head>
+<body>
+
+	<div class="container">
+		<header class="site-header">
+			<div class="brand-badge">
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6-6-6"/><path d="M12 19h8"/></svg>
+				Engineering Roadmapper
+			</div>
+			<h1 class="main-title">سنجش جامع جهت‌گیری فناوری و تسلط نرم‌افزاری</h1>
+			<div class="sub-title">
+				<span class="dot"></span>
+				<span>مخصوص لنسر شریف</span>
+			</div>
+		</header>
+
+		<nav class="tabs-nav" aria-label="بخش‌های فرم">
+			<button type="button" class="tab-button active" onclick="switchForm('form1', this)">
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+				۱. پیش‌نیازها و زبان نهایی
+			</button>
+			<button type="button" class="tab-button" onclick="switchForm('form2', this)">
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg>
+				۲. ارزیابی زبان پایانی و افق آینده
+			</button>
+			<button type="button" class="tab-button" onclick="switchForm('form3', this)">
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
+				۳. تفکیک سخت‌افزار یا نرم‌افزار
+			</button>
+		</nav>
+
+		<div class="workspace-grid">
+			<!-- Form 1 -->
+			<form id="form1" class="form-card" onsubmit="handleFormSubmit(event, 'form1')">
+				<div class="form-card-header">
+					<h2>
+						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+						تشخیص زبان و دوره نهایی، انتخابی و پیش‌نیازها
+					</h2>
+					<p>شناسایی وابستگی‌های یادگیری، دوره‌های مرتبط و هم‌راستایی سطح ریاضی با هدف نهایی</p>
+				</div>
+
+				<div class="form-row">
+					<div class="form-group">
+						<label class="field-label">دوره‌های گذرانده</label>
+						<input type="text" name="passed_courses" placeholder="مثال: مبانی کامپیوتر، CS50، فیزیک ۱">
+					</div>
+					<div class="form-group">
+						<label class="field-label">سن</label>
+						<input type="number" name="age" placeholder="مثال: ۱۷" required>
+					</div>
+				</div>
+
+				<div class="form-row">
+					<div class="form-group">
+						<label class="field-label">زبان‌های یاد گرفته</label>
+						<input type="text" name="learned_langs" placeholder="مثال: Python, C++">
+					</div>
+					<div class="form-group">
+						<label class="field-label">زبان دلخواه</label>
+						<input type="text" name="desired_lang" placeholder="مثال: Rust یا Go">
+					</div>
+				</div>
+
+				<div class="form-row">
+					<div class="form-group">
+						<label class="field-label">گرایش (دلخواه)</label>
+						<select name="domain_preference">
+							<option value="فرقی ندارد / مشخص نیست">فرقی ندارد / در حال تصمیم‌گیری</option>
+							<option value="نرم‌افزار">نرم‌افزار (Software Engineering)</option>
+							<option value="سخت‌افزار">سخت‌افزار (Hardware / Embedded)</option>
+						</select>
+					</div>
+					<div class="form-group">
+						<label class="field-label">خروجی دلخواه</label>
+						<input type="text" name="desired_output_type" placeholder="مثال: اپلیکیشن دسکتاپ، سایت، ربات">
+					</div>
+				</div>
+
+				<div class="form-group">
+					<label class="field-label">سطح ریاضیات مسلط <span class="field-hint">(چند انتخابی)</span></label>
+					<div class="checkbox-grid">
+						<label class="checkbox-label"><input type="checkbox" name="math_level" value="جمع ساده"> جمع ساده</label>
+						<label class="checkbox-label"><input type="checkbox" name="math_level" value="ضرب"> ضرب</label>
+						<label class="checkbox-label"><input type="checkbox" name="math_level" value="تقسیم"> تقسیم</label>
+						<label class="checkbox-label"><input type="checkbox" name="math_level" value="اعشار"> اعشار</label>
+						<label class="checkbox-label"><input type="checkbox" name="math_level" value="توان"> توان</label>
+						<label class="checkbox-label"><input type="checkbox" name="math_level" value="رادیکال"> رادیکال</label>
+						<label class="checkbox-label"><input type="checkbox" name="math_level" value="جبر"> جبر</label>
+						<label class="checkbox-label"><input type="checkbox" name="math_level" value="عدد پی و هندسه"> عدد پی</label>
+					</div>
+				</div>
+
+				<div class="form-group">
+					<label class="field-label">خروجی که می‌خواهید در عمل بگیرید</label>
+					<textarea name="target_outcome" placeholder="توضیح دهید در انتهای مسیر انتظار دارید چه نوع محصول، پلتفرم یا دانشی تحویل بگیرید..."></textarea>
+				</div>
+
+				<div class="form-group">
+					<label class="field-label">چیزهایی که نمی‌خواهید یاد بگیرید <span class="field-hint">(دلخواه)</span></label>
+					<input type="text" name="unwanted_topics" placeholder="مثال: فرمول‌های سنگین آمار، فرانت‌اند و CSS، کار با لحیم‌کاری">
+				</div>
+
+				<button type="submit" class="btn-submit">
+					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+					شروع تحلیل مسیر و پیش‌نیازها
+				</button>
+			</form>
+
+			<!-- Form 2 -->
+			<form id="form2" class="form-card" style="display: none;" onsubmit="handleFormSubmit(event, 'form2')">
+				<div class="form-card-header">
+					<h2>
+						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+						تشخیص زبان برنامه‌نویسی پایانی و آینده برای ادامه
+					</h2>
+					<p>محاسبه زبان غایی متناسب با گرایش تخصصی بازار کار و اکوسیستم‌های نرم‌افزاری مدرن</p>
+				</div>
+
+				<div class="form-row">
+					<div class="form-group">
+						<label class="field-label">زبان‌های یاد گرفته</label>
+						<input type="text" name="learned_langs" placeholder="مثال: Python, JS">
+					</div>
+					<div class="form-group">
+						<label class="field-label">در چه زبانی مهارت بیشتری دارید؟</label>
+						<input type="text" name="strongest_lang" placeholder="مثال: Python">
+					</div>
+				</div>
+
+				<div class="form-row">
+					<div class="form-group">
+						<label class="field-label">زبان دلخواه برای آینده</label>
+						<input type="text" name="desired_lang" placeholder="مثال: TypeScript, Rust, C#">
+					</div>
+					<div class="form-group">
+						<label class="field-label">سن</label>
+						<input type="number" name="age" placeholder="مثال: ۱۹" required>
+					</div>
+				</div>
+
+				<div class="form-group">
+					<label class="field-label">سخت‌افزار یا نرم‌افزار (دلخواه)</label>
+					<select name="domain_preference">
+						<option value="مشخص نیست">تمایل آزاد / تصمیم‌گیری هوشمند</option>
+						<option value="نرم‌افزار">تمرکز کامل روی نرم‌افزار</option>
+						<option value="سخت‌افزار">تمرکز روی لبه سخت‌افزار و فریم‌ور</option>
+					</select>
+				</div>
+
+				<div class="form-group">
+					<label class="field-label">سطح ریاضیات مسلط <span class="field-hint">(چند انتخابی)</span></label>
+					<div class="checkbox-grid">
+						<label class="checkbox-label"><input type="checkbox" name="math_level" value="جمع ساده"> جمع ساده</label>
+						<label class="checkbox-label"><input type="checkbox" name="math_level" value="ضرب"> ضرب</label>
+						<label class="checkbox-label"><input type="checkbox" name="math_level" value="تقسیم"> تقسیم</label>
+						<label class="checkbox-label"><input type="checkbox" name="math_level" value="اعشار"> اعشار</label>
+						<label class="checkbox-label"><input type="checkbox" name="math_level" value="توان"> توان</label>
+						<label class="checkbox-label"><input type="checkbox" name="math_level" value="رادیکال"> رادیکال</label>
+						<label class="checkbox-label"><input type="checkbox" name="math_level" value="جبر"> جبر</label>
+						<label class="checkbox-label"><input type="checkbox" name="math_level" value="عدد پی و هندسه"> عدد پی</label>
+					</div>
+				</div>
+
+				<div class="form-group">
+					<label class="field-label">چه بخشی می‌خواهید بروید؟ <span class="field-hint">(انتخاب شاخه)</span></label>
+					<div class="checkbox-grid">
+						<label class="checkbox-label"><input type="checkbox" name="specialties" value="ML"> ML</label>
+						<label class="checkbox-label"><input type="checkbox" name="specialties" value="OpenCV"> OpenCV</label>
+						<label class="checkbox-label"><input type="checkbox" name="specialties" value="Web"> Web</label>
+						<label class="checkbox-label"><input type="checkbox" name="specialties" value="RestAPI"> RestAPI</label>
+						<label class="checkbox-label"><input type="checkbox" name="specialties" value="Web Front"> Web Front</label>
+						<label class="checkbox-label"><input type="checkbox" name="specialties" value="Web Backend"> Web Backend</label>
+						<label class="checkbox-label"><input type="checkbox" name="specialties" value="Database"> Database</label>
+						<label class="checkbox-label"><input type="checkbox" name="specialties" value="Data Science"> Data Science</label>
+						<label class="checkbox-label"><input type="checkbox" name="specialties" value="Servers"> Servers</label>
+						<label class="checkbox-label"><input type="checkbox" name="specialties" value="PWA"> PWA</label>
+					</div>
+					<input type="text" name="custom_specialty" placeholder="اگر حوزه دیگری در لیست نیست، اینجا بنویسید (مثلاً: DevOps، Reverse Engineering و...)" style="margin-top: 8px;">
+				</div>
+
+				<div class="form-group">
+					<label class="field-label">خروجی که می‌خواهید بگیرید</label>
+					<input type="text" name="target_outcome" placeholder="مثال: ساخت سرویس هوش مصنوعی توزیع‌شده با پاسخ‌دهی بلادرنگ">
+				</div>
+
+				<div class="form-group">
+					<label class="field-label">چیزهایی که نمی‌خواهید یاد بگیرید <span class="field-hint">(دلخواه)</span></label>
+					<input type="text" name="unwanted_topics" placeholder="مثال: ابزارهای طراحی رابط، جاوااسکریپت، زبان‌های قدیمی">
+				</div>
+
+				<button type="submit" class="btn-submit">
+					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+					تعیین زبان پایانی و استک آینده
+				</button>
+			</form>
+
+			<!-- Form 3 -->
+			<form id="form3" class="form-card" style="display: none;" onsubmit="handleFormSubmit(event, 'form3')">
+				<div class="form-card-header">
+					<h2>
+						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+						تشخیص دو راهی سخت‌افزار یا نرم‌افزار
+					</h2>
+					<p>ارزیابی تطبیقی پیشینه و تمایلات شما در هر دو قلمرو دیجیتال و الکترونیک</p>
+				</div>
+
+				<div class="form-row">
+					<div class="form-group">
+						<label class="field-label">دوره‌های گذرانده (سخت‌افزار / نرم‌افزار)</label>
+						<input type="text" name="passed_courses_both" placeholder="مثال: آردوئینو، مبانی شبکه، پایتون مقدماتی">
+					</div>
+					<div class="form-group">
+						<label class="field-label">سن</label>
+						<input type="number" name="age" placeholder="مثال: ۱۶" required>
+					</div>
+				</div>
+
+				<div class="form-row">
+					<div class="form-group">
+						<label class="field-label">زبان‌های یاد گرفته (دو حوزه)</label>
+						<input type="text" name="learned_langs_both" placeholder="مثال: C، اسمبلی، Python، JS">
+					</div>
+					<div class="form-group">
+						<label class="field-label">زبان دلخواه (دو حوزه)</label>
+						<input type="text" name="desired_lang_both" placeholder="مثال: Rust، Embedded C++، Go">
+					</div>
+				</div>
+
+				<div class="form-group">
+					<label class="field-label">به کدام سمت گرایش و کشش حسی بیشتری دارید؟ <span class="field-hint">(دلخواه)</span></label>
+					<select name="emotional_preference">
+						<option value="کاملاً بی‌طرف / نیاز به تحلیل علمی">کاملاً بی‌طرف / نیاز به سنجش معیارها</option>
+						<option value="سخت‌افزار، بردها، سنسورها و مدارها">بیشتر سخت‌افزار، بردهای توسعه، حسگرها و IoT</option>
+						<option value="نرم‌افزار، الگوریتم‌ها و سرویس‌های ابری">بیشتر نرم‌افزار، معماری کد و سرویس‌ها</option>
+						<option value="سیستم‌های امبدد و ترکیب هر دو">دقیقاً نقطه تلاقی (Embedded Systems / Firmware)</option>
+					</select>
+				</div>
+
+				<div class="form-group">
+					<label class="field-label">خروجی دلخواه (در بعد فیزیکی یا نرم‌افزاری)</label>
+					<input type="text" name="desired_output_both" placeholder="مثال: ساخت کنترلر خانه هوشمند یا سیستم توزیع اطلاعات">
+				</div>
+
+				<div class="form-group">
+					<label class="field-label">خروجی که در نهایت می‌خواهید بگیرید</label>
+					<textarea name="target_outcome_both" placeholder="توصیف پروژه آرمانی شما: آیا با لحیم و برد خوشحال‌ترید یا دیپلوی کردن سرور و طراحی دیتابیس؟"></textarea>
+				</div>
+
+				<div class="form-group">
+					<label class="field-label">چیزهایی که مایل نیستید درگیر آن شوید <span class="field-hint">(دلخواه)</span></label>
+					<input type="text" name="unwanted_topics" placeholder="مثال: طراحی شماتیک مداری، تست‌های دستی، طراحی CSS">
+				</div>
+
+				<button type="submit" class="btn-submit">
+					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+					محاسبه تراز سخت‌افزار / نرم‌افزار
+				</button>
+			</form>
+
+			<!-- Evaluation Output Area -->
+			<aside class="output-panel">
+				<div class="output-header">
+					<div class="output-header-title">
+						<span id="statusIndicator" class="status-dot"></span>
+						<span id="statusLabel">آماده ارزیابی</span>
+					</div>
+					<button type="button" onclick="clearOutput()" style="background:none; border:none; color:var(--text-muted); cursor:pointer; font-family:var(--font-mono); font-size:11px;" title="پاکسازی خروجی">CLEAR</button>
+				</div>
+				<div id="outputArea" class="output-body empty-state">
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+					اطلاعات فرم انتخابی را تکمیل کرده و دکمه تحلیل را بزنید تا گزارش اختصاصی توسط مدل هوش مصنوعی پردازش شود.
+				</div>
+			</aside>
+		</div>
+	</div>
+
+	<footer class="site-footer">
+		<div class="footer-content">
+			<div class="meta-tag">سکو تحلیل مسیر مهندسی کامپیوتر و امبدد</div>
+			<div class="signature">
+				ساخته با
+				<svg class="terminal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+				و
+				<svg class="heart" viewBox="0 0 24 24" fill="currentColor"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+				توسط سوشیانس منصوری (سوشیانس پرو)
+			</div>
+		</div>
+	</footer>
+
+	<script>
+		// ==========================================
+		// AI CONFIGURATION (VERCEL ENV)
+		// ==========================================
+		const POLLINATIONS_BASE_URL =
+			"https://gen.pollinations.ai/v1/chat/completions";
+		
+		const POLLINATIONS_API_KEY =
+			import.meta.env.VITE_POLLINATIONS_API_KEY || "";
+		
+		const POLLINATIONS_MODEL =
+			import.meta.env.VITE_POLLINATIONS_MODEL || "openai";
+
+		// Tab Switcher
+		function switchForm(formId, triggerBtn) {
+			const forms = ['form1', 'form2', 'form3'];
+			forms.forEach(id => {
+				const formElement = document.getElementById(id);
+				if (formElement) {
+					formElement.style.display = (id === formId) ? 'block' : 'none';
+				}
+			});
+
+			const buttons = document.querySelectorAll('.tab-button');
+			buttons.forEach(btn => btn.classList.remove('active'));
+			if (triggerBtn) {
+				triggerBtn.classList.add('active');
+			}
+		}
+
+		// Clear Output Console
+		function clearOutput() {
+			const outputArea = document.getElementById('outputArea');
+			outputArea.className = 'output-body empty-state';
+			outputArea.innerHTML = `
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+				اطلاعات فرم انتخابی را تکمیل کرده و دکمه تحلیل را بزنید تا گزارش اختصاصی توسط مدل هوش مصنوعی پردازش شود.
+			`;
+			updateStatus('idle', 'آماده ارزیابی');
+		}
+
+		function updateStatus(state, label) {
+			const dot = document.getElementById('statusIndicator');
+			const text = document.getElementById('statusLabel');
+			dot.className = 'status-dot';
+			if (state === 'running') dot.classList.add('running');
+			if (state === 'ready') dot.classList.add('ready');
+			text.textContent = label;
+		}
+
+		// Form Submission Handler
+		async function handleFormSubmit(event, formId) {
+			event.preventDefault();
+			const form = document.getElementById(formId);
+			const submitBtn = form.querySelector('.btn-submit');
+			const outputArea = document.getElementById('outputArea');
+
+			// Extract Form Data
+			const formData = new FormData(form);
+			const payload = {};
+			
+			formData.forEach((value, key) => {
+				if (payload[key]) {
+					if (!Array.isArray(payload[key])) {
+						payload[key] = [payload[key]];
+					}
+					payload[key].push(value);
+				} else {
+					payload[key] = value;
+				}
+			});
+
+			let systemPrompt = "";
+			let userPrompt = "";
+
+			if (formId === 'form1') {
+				systemPrompt = "شما یک مشاور ارشد سیستم‌های نرم‌افزاری و برنامه‌ریزی آموزشی لنسر شریف هستید. وظیفه شما: مشخص کردن زبان و دوره نهایی، زبان انتخابی فعلی و پیش‌نیازهای دقیق متناسب با سن، سطح ریاضی و خروجی دلخواه کاربر است. ساختار خروجی باید کاملاً شفاف، فنی، صریح و بدون مقدمه‌چینی اضافی باشد.";
+				userPrompt = `لطفاً این ارزیابی پیش‌نیاز و انتخاب زبان را تحلیل کن:
+- دوره‌های گذرانده: ${payload.passed_courses || 'ذکر نشده'}
+- سن: ${payload.age}
+- زبان‌های یادگرفته: ${payload.learned_langs || 'هیچ'}
+- زبان دلخواه: ${payload.desired_lang || 'نامشخص'}
+- گرایش دلخواه: ${payload.domain_preference || 'نامشخص'}
+- خروجی دلخواه اولیه: ${payload.desired_output_type || 'نامشخص'}
+- تسلط ریاضی: ${Array.isArray(payload.math_level) ? payload.math_level.join('، ') : (payload.math_level || 'پایه')}
+- خروجی نهایی مدنظر: ${payload.target_outcome || 'ذکر نشده'}
+- مواردی که نمی‌خواهد یاد بگیرد: ${payload.unwanted_topics || 'موردی ذکر نشده'}`;
+			} else if (formId === 'form2') {
+				systemPrompt = "شما تحلیل‌گر ارشد روندهای مهندسی نرم‌افزار و معماری سیستم در لنسر شریف هستید. با در نظر گرفتن شاخه‌های انتخابی، زبان غایی (پایانی) مناسب برای بازار کار حرفه‌ای و آینده او را به همراه مسیر گام‌به‌گام مشخص کنید. پاسخ بدون حاشیه و کاملاً مهندسی باشد.";
+				const specs = Array.isArray(payload.specialties) ? payload.specialties.join(', ') : (payload.specialties || '');
+				const customSpec = payload.custom_specialty ? ` | تخصص اضافه: ${payload.custom_specialty}` : '';
+				
+				userPrompt = `ارزیابی استک آینده و زبان پایانی:
+- زبان‌های یاد گرفته: ${payload.learned_langs || 'هیچ'}
+- زبان مسلط‌تر: ${payload.strongest_lang || 'نامشخص'}
+- زبان دلخواه: ${payload.desired_lang || 'نامشخص'}
+- سن: ${payload.age}
+- سخت‌افزار/نرم‌افزار: ${payload.domain_preference}
+- تسلط ریاضی: ${Array.isArray(payload.math_level) ? payload.math_level.join('، ') : (payload.math_level || 'پایه')}
+- شاخه‌های هدف: ${specs} ${customSpec}
+- خروجی هدف: ${payload.target_outcome || 'نامشخص'}
+- مباحث حذفی: ${payload.unwanted_topics || 'هیچ'}`;
+			} else if (formId === 'form3') {
+				systemPrompt = "شما ارزیاب تخصصی هدایت تحصیلی و فنی در لنسر شریف بین دو حوزه Hardware Engineering/Embedded Systems و Pure Software هستید. ارزیابی دقیقی ارائه دهید که آیا کاربر باید به سمت سخت‌افزار برود یا نرم‌افزار، با ذکر دلایل مبتنی بر سن، علاقه‌مندی و مباحث نامطلوب.";
+				userPrompt = `سنجش سخت‌افزار در مقابل نرم‌افزار:
+- دوره‌های گذرانده در هر دو حوزه: ${payload.passed_courses_both || 'هیچ'}
+- سن: ${payload.age}
+- زبان‌های یاد گرفته: ${payload.learned_langs_both || 'هیچ'}
+- زبان‌های دلخواه: ${payload.desired_lang_both || 'نامشخص'}
+- تمایل اولیه: ${payload.emotional_preference}
+- خروجی دلخواه: ${payload.desired_output_both || 'نامشخص'}
+- خروجی غایی و تعریف محصول نهایی: ${payload.target_outcome_both || 'نامشخص'}
+- موارد حذفی: ${payload.unwanted_topics || 'هیچ'}`;
+			}
+
+			// UI Processing State
+			updateStatus('running', 'در حال پردازش هوشمند...');
+			submitBtn.disabled = true;
+			outputArea.className = 'output-body';
+			outputArea.textContent = 'در حال ارتباط با موتور پردازش... لطفا شکیبا باشید.';
+
+			try {
+				const headers = {
+					"Content-Type": "application/json"
+				};
+				if (POLLINATIONS_API_KEY) {
+					headers["Authorization"] = `Bearer ${POLLINATIONS_API_KEY}`;
+				}
+
+				const response = await fetch(POLLINATIONS_BASE_URL, {
+					method: 'POST',
+					headers: headers,
+					body: JSON.stringify({
+						model: POLLINATIONS_MODEL,
+						messages: [
+							{ role: "system", content: systemPrompt },
+							{ role: "user", content: userPrompt }
+						],
+						temperature: 0.4
+					})
+				});
+
+				if (!response.ok) {
+					throw new Error(`خطای سرور: ${response.status} ${response.statusText}`);
+				}
+
+				const data = await response.json();
+				const resultText = data.choices?.[0]?.message?.content || "پاسخی از سرویس دریافت نشد.";
+
+				outputArea.textContent = resultText;
+				updateStatus('ready', 'تحلیل تکمیل شد');
+			} catch (err) {
+				outputArea.textContent = `خطا در دریافت پاسخ: ${err.message}\n\nنکته: در صورت وجود محدودیت شبکه یا CORS، آدرس API و دسترسی را بررسی نمایید.`;
+				updateStatus('idle', 'خطا در پردازش');
+			} finally {
+				submitBtn.disabled = false;
+			}
+		}
+	</script>
+</body>
+</html>
