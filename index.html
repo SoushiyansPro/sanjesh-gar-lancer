@@ -935,34 +935,6 @@
 		// ==========================================
 		// AI CONFIGURATION (VERCEL/LOCALHOST ENV)
 		// ==========================================
-		const readEnv = (key, fallback = "") => {
-			const keys = [key, `VITE_${key}`, `NEXT_PUBLIC_${key}`];
-			// 1. Vite / modern bundlers (import.meta.env)
-			try {
-				if (typeof import.meta !== "undefined" && import.meta?.env) {
-					for (const k of keys) {
-						if (import.meta.env[k]) return import.meta.env[k];
-					}
-				}
-			} catch (_) { }
-			// 2. Node / Next / Webpack build-time (process.env)
-			try {
-				if (typeof process !== "undefined" && process?.env) {
-					for (const k of keys) {
-						if (process.env[k]) return process.env[k];
-					}
-				}
-			} catch (_) { }
-			// 3. Runtime window injection (window.__ENV__)
-			try {
-				if (typeof window !== "undefined" && window?.__ENV__) {
-					for (const k of keys) {
-						if (window.__ENV__[k]) return window.__ENV__[k];
-					}
-				}
-			} catch (_) { }
-			return fallback;
-		};
 		const POLLINATIONS_BASE_URL = 
 			"https://gen.pollinations.ai/v1/chat/completions"
 		const POLLINATIONS_API_KEY = 
