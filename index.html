@@ -953,6 +953,42 @@
 		const API_KEY = getEnv("API_KEY");
 		const AI_MODEL = getEnv("AI_MODEL", "gpt-4o-mini");
 
+		// ----------------------------------------------------
+		// FALLBACK TOGGLE (فقط با تغییر مقدار زیر فالبک را فعال یا غیرفعال کنید)
+		// ----------------------------------------------------
+		const ENABLE_FALLBACK = true; // true = فعال | false = غیرفعال
+
+		// ----------------------------------------------------
+		// ACTIVE FALLBACK CONFIGURATION
+		// ----------------------------------------------------
+		// گزینه پیش‌فرض: Pollinations AI
+		const FALLBACK_API_URL = getEnv("FALLBACK_API_URL", "https://text.pollinations.ai/openai");
+		const FALLBACK_MODEL = getEnv("FALLBACK_MODEL", "openai");
+		const FALLBACK_API_KEY = getEnv("FALLBACK_API_KEY", ""); // در صورت نیاز به کلید برای فالبک کاستوم
+
+		// ----------------------------------------------------
+		// CUSTOM FALLBACK PRESETS (نمونه‌های آماده جهت جایگزینی سریع)
+		// ----------------------------------------------------
+		// [Preset 1] Pollinations - Qwen Model:
+		// const FALLBACK_API_URL = "https://text.pollinations.ai/openai";
+		// const FALLBACK_MODEL = "qwen";
+		// const FALLBACK_API_KEY = "";
+
+		// [Preset 2] Pollinations - Mistral Model:
+		// const FALLBACK_API_URL = "https://text.pollinations.ai/openai";
+		// const FALLBACK_MODEL = "mistral";
+		// const FALLBACK_API_KEY = "";
+
+		// [Preset 3] Cloudflare AI Gateway / Custom Reverse Proxy:
+		// const FALLBACK_API_URL = "https://gateway.ai.cloudflare.com/v1/ACCOUNT_ID/GATEWAY/openai/chat/completions";
+		// const FALLBACK_MODEL = "gpt-4o-mini";
+		// const FALLBACK_API_KEY = "your-custom-token";
+
+		// [Preset 4] OpenRouter Fallback:
+		// const FALLBACK_API_URL = "https://openrouter.ai/api/v1/chat/completions";
+		// const FALLBACK_MODEL = "meta-llama/llama-3.1-8b-instruct:free";
+		// const FALLBACK_API_KEY = "sk-or-v1-...";
+
 		// Tab Switcher Fixed
 		function switchForm(formId, event) {
 			const forms = ['form1', 'form2', 'form3'];
@@ -1130,14 +1166,22 @@
 					}
 				} catch (err) {
 					clearTimeout(timeoutId);
-					// Primary failed or timed out after 40 seconds; fall back smoothly to secondary
+					// Primary failed or timed out after 40 seconds; proceed to fallback if enabled
 				}
 			}
 
 			// ==========================================
-			// STAGE 2: FALLBACK API (POLLINATIONS) UP TO 100S
+			// STAGE 2: FALLBACK API UP TO 100S (IF ENABLED)
 			// ==========================================
 			if (!primarySuccess) {
+				if (!ENABLE_FALLBACK) {
+					outputArea.className = 'output-body';
+					outputArea.textContent = 'خطا در برقراری ارتباط با سرویس هوش مصنوعی. سرویس پشتیبان غیرفعال است. لطفاً وضعیت سرور و اتصال خود را بررسی کنید.';
+					updateStatus('idle', 'خطا در پردازش');
+					submitBtn.disabled = false;
+					return;
+				}
+
 				outputArea.textContent = 'در حال انتقال به سرویس پشتیبان... لطفاً شکیبا باشید.';
 				updateStatus('running', 'در حال برقراری ارتباط با سرور جایگزین...');
 
@@ -1146,15 +1190,20 @@
 				let elapsedTime = 0;
 				let fallbackSuccess = false;
 
+				const fallbackHeaders = {
+					"Content-Type": "application/json"
+				};
+				if (FALLBACK_API_KEY) {
+					fallbackHeaders["Authorization"] = `Bearer ${FALLBACK_API_KEY}`;
+				}
+
 				while (elapsedTime <= maxWaitTime) {
 					try {
-						const response = await fetch("https://text.pollinations.ai/openai", {
+						const response = await fetch(FALLBACK_API_URL, {
 							method: 'POST',
-							headers: {
-								"Content-Type": "application/json"
-							},
+							headers: fallbackHeaders,
 							body: JSON.stringify({
-								model: "openai",
+								model: FALLBACK_MODEL,
 								messages: messages,
 								temperature: 0.4
 							})
