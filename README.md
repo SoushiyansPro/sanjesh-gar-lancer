@@ -25,11 +25,11 @@ git clone https://github.com/SoushiyansPro/sanjesh-gar-lancer
 
 ```javascript
   const BASE_URL = 
-   getEnv("BASE_URL", "https://gen.pollinations.ai/v1/chat/completions");
+   getEnv("BASE_URL");
   const API_KEY = 
-   getEnv("API_KEY", "sk_My6egWKDdjPhcESaQMFAKYkL12wegGz8");
+   getEnv("API_KEY");
   const AI_MODEL = 
-   getEnv("AI_MODEL", "community/YoannDev90/vercel-nemotron-3.5-lightning:free");
+   getEnv("AI_MODEL");
 ```
 
 ---
