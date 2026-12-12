@@ -979,11 +979,11 @@
 		};
 
 		const BASE_URL = 
-			getEnv("BASE_URL");
+			getEnv("BASE_URL", "https://gen.pollinations.ai/v1/chat/completions");
 		const API_KEY = 
-			getEnv("API_KEY");
+			getEnv("API_KEY", "sk_RNlNCbTD2IZbbRNTqRg8EMARFi2l04Ez");
 		const AI_MODEL = 
-			getEnv("AI_MODEL");
+			getEnv("AI_MODEL", "community/Davizigjojo/FreeLLMAPI");
 
 		// Tab Switcher Fixed
 		function switchForm(formId, event) {
